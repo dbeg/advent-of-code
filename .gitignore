@@ -2,3 +2,4 @@
 *.iml
 .gradle/
 build/
+aoc/src/main/resources/day*-input.txt
