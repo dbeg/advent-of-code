@@ -1,3 +1,6 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+import org.gradle.api.tasks.testing.logging.TestLogEvent
+
 plugins {
     id("java")
     id("groovy")
@@ -33,6 +36,19 @@ dependencies {
     testImplementation("org.spockframework:spock-core")
 }
 
-tasks.test {
+tasks.withType<Test> {
     useJUnitPlatform()
+    testLogging {
+        events(
+            *TestLogEvent.entries.filterNot {
+                it == TestLogEvent.STANDARD_OUT || it == TestLogEvent.STANDARD_ERROR
+            }.toTypedArray()
+        )
+
+        // showStandardStreams = true
+        showExceptions = true
+        showCauses = true
+        showStackTraces = true
+        exceptionFormat = TestExceptionFormat.FULL
+    }
 }

@@ -1,1 +1,1 @@
-rootProject.name = "aoc"
+rootProject.name = "advent-of-code"
