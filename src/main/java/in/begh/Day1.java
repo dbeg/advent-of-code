@@ -1,20 +1,18 @@
 package in.begh;
 
-import org.apache.commons.io.IOUtils;
+import in.begh.util.Inputs;
+import lombok.SneakyThrows;
 
-import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class Day1 {
-
+    @SneakyThrows
     static void main(String[] args) {
         IO.println("Advent of Code - Day 1");
 
-        InputStream inputStream = Day1.class.getResourceAsStream("/day1-input.txt");
-        List<Integer> numbers = IOUtils.readLines(inputStream, "UTF-8")
-                .stream()
+        List<Integer> numbers = Inputs.stream("day1-input.txt")
                 .map(Integer::parseInt)
                 .toList();
         IO.println("Numbers: " + numbers);

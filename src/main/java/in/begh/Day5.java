@@ -1,10 +1,10 @@
 package in.begh;
 
+import in.begh.util.Inputs;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 
-import java.io.InputStream;
 import java.util.*;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -13,27 +13,24 @@ public class Day5 {
     @SneakyThrows
     static void main() {
         IO.println("Advent of Code - Day 5");
-        try (InputStream inputStream = Day5.class.getResourceAsStream("/day5-input.txt")) {
-            List<String> buttons = convertButtonsStringToList(
-                    new String(Objects.requireNonNull(inputStream).readAllBytes())
-            );
-            List<List<String>> tuples = generateTuples(buttons, 3);
-            IO.println("Total tuples = " + tuples.size());
-            List<Integer> numbers = getNumbers(tuples);
-            IO.println(
-                    "Sum of all numbers: " +
-                            numbers.stream().mapToInt(Integer::intValue).sum()
-            );
-            IO.println(
-                    "Sum of all unique numbers: " +
-                            numbers.stream().distinct().mapToInt(Integer::intValue).sum()
-            );
-            IO.println("Part 2");
-            IO.println(
-                    "Sum of all possible buttons (with value of 4 digits max): " +
-                            part2(buttons)
-            );
-        }
+        String buttonsString = Inputs.string("day5-input.txt");
+        List<String> buttons = convertButtonsStringToList(buttonsString);
+        List<List<String>> tuples = generateTuples(buttons, 3);
+        IO.println("Total tuples = " + tuples.size());
+        List<Integer> numbers = getNumbers(tuples);
+        IO.println(
+                "Sum of all numbers: " +
+                        numbers.stream().mapToInt(Integer::intValue).sum()
+        );
+        IO.println(
+                "Sum of all unique numbers: " +
+                        numbers.stream().distinct().mapToInt(Integer::intValue).sum()
+        );
+        IO.println("Part 2");
+        IO.println(
+                "Sum of all possible buttons (with value of 4 digits max): " +
+                        part2(buttons)
+        );
     }
 
     public static List<String> convertButtonsStringToList(String buttonsString) {
@@ -49,7 +46,7 @@ public class Day5 {
      * a large input list and/or size...
      *
      * @param buttons list of possible buttons
-     * @param size desired size of each tuple
+     * @param size    desired size of each tuple
      * @return 2d list with inner lists having a length of size
      */
     public static List<List<String>> generateTuples(List<String> buttons, int size) {

@@ -1,23 +1,20 @@
 package in.begh;
 
-import org.apache.commons.io.IOUtils;
+import in.begh.util.Inputs;
+import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.InputStream;
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class Day2 {
     private static final String CHARS = "roygbv";
 
+    @SneakyThrows
     static void main(String[] args) {
         IO.println("Advent of Code - Day 2");
 
-        InputStream inputStream = Day2.class.getResourceAsStream("/day2-input.txt");
-        String instructions = IOUtils.readLines(inputStream, "UTF-8")
-                .stream()
-                .findFirst()
-                .orElseThrow(() -> new RuntimeException("No input found"));
+        String instructions = Inputs.string("day2-input.txt");
         IO.println("Instructions: " + instructions);
 
         int distance = calculateDistance(instructions);

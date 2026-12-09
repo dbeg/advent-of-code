@@ -1,34 +1,28 @@
 package in.begh;
 
+import in.begh.util.Inputs;
 import lombok.SneakyThrows;
-import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 public class Day4 {
     @SneakyThrows
     static void main() {
         IO.println("Advent of Code - Day 4");
-        try (InputStream inputStream = Day1.class.getResourceAsStream("/day4-input.txt")) {
-            List<String> barcodes = IOUtils.readLines(
-                    Objects.requireNonNull(inputStream),
-                    "UTF-8"
-            );
-            int instructionsSum = barcodes.stream()
-                    .map(Day4::generateInstructions)
-                    .mapToInt(Integer::intValue)
-                    .sum();
-            IO.println("Total Instructions: " + instructionsSum);
+        List<String> instructions = Inputs.lines("day4-input.txt");
+        int instructionsSum = instructions
+                .stream()
+                .map(Day4::generateInstructions)
+                .mapToInt(Integer::intValue)
+                .sum();
+        IO.println("Total Instructions: " + instructionsSum);
 
-            // Part 2... oops... it was just single barcode?
-            String singleBarcode = String.join("", barcodes);
-            int singleBarcodeInstructions = generateInstructions(singleBarcode);
-            IO.println("Single Barcode Instructions: " + singleBarcodeInstructions);
-        }
+        // Part 2... oops... it was just single barcode?
+        String singleBarcode = String.join("", instructions);
+        int singleBarcodeInstructions = generateInstructions(singleBarcode);
+        IO.println("Single Barcode Instructions: " + singleBarcodeInstructions);
     }
 
     public static int generateInstructions(String barcode) {

@@ -1,25 +1,23 @@
 package in.begh;
 
+import in.begh.util.Inputs;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.InputStream;
 import java.util.*;
 
 public class Day3 {
     @SneakyThrows
     static void main() {
         IO.println("Advent of Code - Day 3");
-        try (InputStream inputStream = Day3.class.getResourceAsStream("/day3-input.txt")) {
-            String map = new String(inputStream.readAllBytes());
-            IO.println("Map: \n" + map);
+        String map = Inputs.string("day3-input.txt");
+        IO.println("Map: \n" + map);
 
-            int result = analyzeMap(map);
-            IO.println("Result: " + result);
+        int result = analyzeMap(map);
+        IO.println("Result: " + result);
 
-            int resultPart2 = analyzeMapPart2(map);
-            IO.println("Result Part 2: " + resultPart2);
-        }
+        int resultPart2 = analyzeMapPart2(map);
+        IO.println("Result Part 2: " + resultPart2);
     }
 
     public static int analyzeMap(String map) {
@@ -208,6 +206,7 @@ public class Day3 {
 
     /**
      * Validate map string to ensure it's valid.
+     *
      * @param map
      */
     private static void validateMap(String map) {
@@ -221,6 +220,7 @@ public class Day3 {
 
     /**
      * Convert a map string to a 2d array of chars.
+     *
      * @param map
      * @return 2d array of chars
      */
